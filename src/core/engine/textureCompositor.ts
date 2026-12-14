@@ -244,10 +244,10 @@ export function compositeModelUVTexture(
   ctx.fillStyle = col('front_peak');
   ctx.fillRect(0, 0, uvSize, uvSize);
 
-  const backEdge = (model.uvMap.back_valance?.vMax ?? 0.085) + 0.015;
-  const frontEdge = (model.uvMap.front_valance?.vMin ?? 0.915) - 0.018;
-  const leftEdge = (model.uvMap.left_valance?.uMax ?? 0.085) + 0.015;
-  const rightEdge = (model.uvMap.right_valance?.uMin ?? 0.915) - 0.018;
+  const backEdge = (model.uvMap.back_valance?.vMax ?? 0.098) + 0.005;
+  const frontEdge = (model.uvMap.front_valance?.vMin ?? 0.902) - 0.005;
+  const leftEdge = (model.uvMap.left_valance?.uMax ?? 0.098) + 0.005;
+  const rightEdge = (model.uvMap.right_valance?.uMin ?? 0.902) - 0.005;
 
   // Back quadrant (top)
   fillTri(0, 0, uvSize, 0, half, half, col('back_peak'));
