@@ -1,5 +1,5 @@
 import { RotateCw, Undo2, Redo2, Eye, ZoomIn, ZoomOut } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DesignLayer, ProductConfiguration } from '../core/types/config';
 import type { ProductDefinition } from '../core/types/product';
 
@@ -50,9 +50,21 @@ export function Canvas2DEditor({
   onToggleDebug,
 }: Canvas2DEditorProps) {
   const boardRef = useRef<HTMLDivElement>(null);
+  const [boardWidth, setBoardWidth] = useState(520);
   const [zoom, setZoom] = useState(1);
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const [dragState, setDragState] = useState<DragMode | null>(null);
+
+  useEffect(() => {
+    const el = boardRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w) setBoardWidth(w);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!dragState || !boardRef.current) return;
@@ -230,7 +242,7 @@ export function Canvas2DEditor({
                   <div
                     style={{
                       fontFamily: layer.fontFamily,
-                      fontSize: `${(layer.fontSizePx / 1000) * (boardRef.current?.clientWidth || 520)}px`,
+                      fontSize: `${(layer.fontSizePx / 1000) * boardWidth}px`,
                       color: layer.color,
                       fontWeight: layer.bold ? 700 : 400,
                       fontStyle: layer.italic ? 'italic' : 'normal',

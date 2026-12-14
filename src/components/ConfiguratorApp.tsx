@@ -72,8 +72,8 @@ export function ConfiguratorApp({
   // Fetch dynamic pricing asynchronously from PricingService whenever configuration changes
   useEffect(() => {
     let cancelled = false;
-    setPricingLoading(true);
     const timer = setTimeout(() => {
+      setPricingLoading(true);
       pricingService
         .calculateQuote(
           {
