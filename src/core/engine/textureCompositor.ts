@@ -244,25 +244,30 @@ export function compositeModelUVTexture(
   ctx.fillStyle = col('front_peak');
   ctx.fillRect(0, 0, uvSize, uvSize);
 
+  const backEdge = (model.uvMap.back_valance?.vMax ?? 0.085) + 0.015;
+  const frontEdge = (model.uvMap.front_valance?.vMin ?? 0.915) - 0.018;
+  const leftEdge = (model.uvMap.left_valance?.uMax ?? 0.085) + 0.015;
+  const rightEdge = (model.uvMap.right_valance?.uMin ?? 0.915) - 0.018;
+
   // Back quadrant (top)
   fillTri(0, 0, uvSize, 0, half, half, col('back_peak'));
   ctx.fillStyle = col('back_valance');
-  ctx.fillRect(0, 0, uvSize, uvSize * 0.082);
+  ctx.fillRect(0, 0, uvSize, uvSize * backEdge);
 
   // Front quadrant (bottom)
   fillTri(0, uvSize, uvSize, uvSize, half, half, col('front_peak'));
   ctx.fillStyle = col('front_valance');
-  ctx.fillRect(0, uvSize * 0.918, uvSize, uvSize * 0.082);
+  ctx.fillRect(0, uvSize * frontEdge, uvSize, uvSize * (1 - frontEdge));
 
   // Left quadrant
   fillTri(0, 0, 0, uvSize, half, half, col('left_peak'));
   ctx.fillStyle = col('left_valance');
-  ctx.fillRect(0, 0, uvSize * 0.082, uvSize);
+  ctx.fillRect(0, 0, uvSize * leftEdge, uvSize);
 
   // Right quadrant
   fillTri(uvSize, 0, uvSize, uvSize, half, half, col('right_peak'));
   ctx.fillStyle = col('right_valance');
-  ctx.fillRect(uvSize * 0.918, 0, uvSize * 0.082, uvSize);
+  ctx.fillRect(uvSize * rightEdge, 0, uvSize * (1 - rightEdge), uvSize);
 
   // 3. Project each 2D section's rendered artboard rectangle directly into the GLB's UV island
   const artW = artboardCanvas.width;
